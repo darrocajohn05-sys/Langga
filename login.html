@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login ❤️</title>
+
+<link rel="stylesheet" href="love/style/style.css">
+</head>
+
+<body>
+
+<div class="login-screen">
+
+    <div class="login-box">
+
+        <h2>💖 Welcome Langga 💖</h2>
+
+        <p>Please enter your name</p>
+
+        <input type="text" id="userName" placeholder="Enter your name...">
+
+        <button onclick="login()">Enter ❤️</button>
+
+    </div>
+
+</div>
+
+<script>
+
+function login(){
+
+    const name = document.getElementById("userName").value.trim();
+
+    if(name === ""){
+        alert("Please enter your name ❤️");
+        return;
+    }
+
+    localStorage.setItem("loverName", name);
+
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Animation ❤️</title>
+
+<link rel="stylesheet" href="love/style/style.css">
+</head>
+
+<body>
+
+<div class="center">
+    <div class="big-heart">❤️</div>
+    <div class="message">LOVELOTS LANGGA</div>
+</div>
+
+<div class="actions">
+    <button onclick="showLetter()">💌 Love Letter</button>
+    <button onclick="playMusic()">🎵 Music</button>
+    <button onclick="showNotes()">📝 Notes</button>
+    <button onclick="showPictures()">📷 Pictures</button>
+    <button onclick="logout()">🚪 Logout</button>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">✖</span>
+        <div id="popupBody"></div>
+    </div>
+</div>
+
+<audio id="loveMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+//////////////////////////////////////////////////////
+// 🔐 LOGIN CHECK (STRICT MODE)
+//////////////////////////////////////////////////////
+
+window.onload = function(){
+
+    const saved = localStorage.getItem("loverName");
+
+    if(!saved){
+        window.location.href = "login.html";
+        return;
+    }
+
+    document.querySelector(".message").innerHTML =
+        "💖 LOVELOTS LANGGA " + saved.toUpperCase() + " 💖";
+};
+
+//////////////////////////////////////////////////////
+// 💖 HEART + SPARKLE ANIMATION (RESTORED)
+//////////////////////////////////////////////////////
+
+const hearts = ["❤️","💖","💗","💓","💕","💞"];
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    heart.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (20 + Math.random() * 60) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+    heart.style.setProperty("--drift", (Math.random() * 400 - 200) + "px");
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 13000);
+}
+
+function createSparkle(){
+
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+
+    sparkle.style.left = Math.random() * window.innerWidth + "px";
+    sparkle.style.top = Math.random() * window.innerHeight + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 3000);
+}
+
+setInterval(createHeart, 80);
+setInterval(createSparkle, 100);
+
+//////////////////////////////////////////////////////
+// 💖 POPUP SYSTEM
+//////////////////////////////////////////////////////
+
+function openPopup(content){
+    document.getElementById("popupBody").innerHTML = content;
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+
+//////////////////////////////////////////////////////
+// 💌 LOVE LETTER (YOUR FULL ORIGINAL CONTENT RESTORED)
+//////////////////////////////////////////////////////
+
+function showLetter(){
+
+    openPopup(`
+        <h2>💌 My Love Letter</h2>
+
+        <p>
+        Hi, langga ko. 💖
+
+I just want to take a moment to tell you how much you mean to me. Sometimes words are not enough to express everything that I feel, pero susubukan ko pa rin because you deserve to know how special you are.
+
+From the moment you came into my life, everything became brighter. Ang daming bagay na mas naging magaan at mas masaya dahil sa'yo. Your smile can turn my bad days into good ones, and your voice is one of the most comforting sounds I know.
+
+Langga, salamat kaayo sa imong paghigugma ug pagsabot nako. Thank you for staying beside me through my ups and downs. Sa bawat problema at pagsubok, you never made me feel alone. You always remind me that no matter how difficult life gets, we can face it together.
+
+I love the way you care for me, the way you make me laugh, and even the little things you do that make my heart happy. Ikaw ang pahinga ko kapag pagod ako, at ikaw rin ang inspirasyon ko para maging mas mabuting tao araw-araw.
+
+Usahay dili ko perpekto, ug kabalo ko nga naa koy mga sayop. Pero usa ka butang ang sigurado—tinuod ang akong gugma para nimo. Every day, I choose you. Every day, I thank God for giving me someone as amazing, beautiful, and loving as you.
+
+Mahal na mahal kita, langga. Dili lang karon, dili lang ugma, kundi sa matag adlaw nga moabot. You are my happiness, my comfort, my best friend, and the love of my life.
+
+No matter where life takes us, I promise to love you, support you, and cherish every moment we share together.
+
+I love you so much, langga ko. Palangga tika pag-ayo, ug wala nay lain nga makapuli sa imong lugar sa akong kasingkasing.
+
+Forever yours,
+Your Langga ❤️
+        </p>
+    `);
+}
+
+//////////////////////////////////////////////////////
+// 📝 SWEET NOTES (YOUR FULL ORIGINAL RESTORED)
+//////////////////////////////////////////////////////
+
+function showNotes(){
+
+    openPopup(`
+        <h2>📝 Sweet Notes</h2>
+
+        <ul>
+            <li>❤️ Wake up and smile 😊.</li>
+            <li>🌹 Your smile is my favorite view.</li>
+            <li>✨ Every memory with you is precious.</li>
+            <li>💖 I appreciate you more than words can say.</li>
+            <li>💕 Take care of yourself ❤️.</li>
+            <li>💖 Message me when you're free 💕.</li>
+            <li>🌸 Remember that you are loved 🥰.</li>
+            <li>Take a short break when you're tired 🌸.</li>
+        </ul>
+    `);
+}
+
+//////////////////////////////////////////////////////
+// 📷 PICTURES
+//////////////////////////////////////////////////////
+
+function showPictures(){
+
+    openPopup(`
+        <h2>📷 Pictures Gallery</h2>
+
+        <div class="gallery">
+            <img src="love/image/pic1.jpg">
+            <img src="love/image/pic2.jpg">
+            <img src="love/image/pic3.jpg">
+            <img src="love/image/pic4.jpg">
+            <img src="love/image/pic5.jpg">
+            <img src="love/image/pic6.jpg">
+        </div>
+    `);
+}
+
+//////////////////////////////////////////////////////
+// 🚪 LOGOUT
+//////////////////////////////////////////////////////
+
+function logout(){
+    localStorage.removeItem("loverName");
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>
